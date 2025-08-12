@@ -1,0 +1,32 @@
+<% layout('layouts/main') -%>
+<h1>Dashboard</h1>
+<div class="row">
+  <div class="col-md-3">
+    <div class="card p-3">
+      <h5>Destinasi</h5>
+      <h2><%= stats.destinasi || 0 %></h2>
+      <a href="/admin/destinasi" class="btn btn-sm btn-primary">Kelola</a>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card p-3">
+      <h5>Akomodasi</h5>
+      <h2><%= stats.akomodasi || 0 %></h2>
+      <a href="/admin/akomodasi" class="btn btn-sm btn-primary">Kelola</a>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card p-3">
+      <h5>Transportasi</h5>
+      <h2><%= stats.transportasi || 0 %></h2>
+      <a href="/admin/transportasi" class="btn btn-sm btn-primary">Kelola</a>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card p-3">
+      <h5>Kuliner</h5>
+      <h2><%= stats.kuliner || 0 %></h2>
+      <a href="/admin/kuliner" class="btn btn-sm btn-primary">Kelola</a>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,42 @@
+<% layout('layouts/main') -%>
+<h2><%= title %></h2>
+<form method="post" action="<%= action %>" enctype="multipart/form-data">
+  <div class="mb-3">
+    <label class="form-label">Nama</label>
+    <input name="nama" class="form-control" required value="<%= item ? item.nama : '' %>">
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Lokasi</label>
+    <input name="lokasi" class="form-control" value="<%= item ? item.lokasi : '' %>">
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Fasilitas</label>
+    <textarea name="fasilitas" class="form-control"><%= item ? item.fasilitas : '' %></textarea>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Deskripsi</label>
+    <textarea name="deskripsi" class="form-control"><%= item ? item.deskripsi : '' %></textarea>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Gambar</label>
+    <input type="file" name="image" id="imageInput" class="form-control">
+    <div class="mt-2">
+      <% if (item && item.image) { %>
+        <img id="preview" src="<%= item.image %>" class="thumb">
+      <% } else { %>
+        <img id="preview" src="" class="thumb" style="display:none">
+      <% } %>
+    </div>
+  </div>
+  <button class="btn btn-primary">Simpan</button>
+  <a href="/admin/akomodasi" class="btn btn-secondary">Batal</a>
+</form>
+<script>
+document.getElementById('imageInput')?.addEventListener('change', function(e){
+  const file = e.target.files[0];
+  if (!file) return;
+  const img = document.getElementById('preview');
+  img.style.display = 'block';
+  img.src = URL.createObjectURL(file);
+});
+</script>

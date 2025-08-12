@@ -1,0 +1,24 @@
+<% layout('layouts/main') -%>
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2>Destinasi</h2>
+  <a href="/admin/destinasi/create" class="btn btn-success">Tambah</a>
+</div>
+<table class="table table-striped">
+  <thead><tr><th>#</th><th>Gambar</th><th>Nama</th><th>Lokasi</th><th>Aksi</th></tr></thead>
+  <tbody>
+    <% items.forEach(function(it, idx){ %>
+      <tr>
+        <td><%= idx+1 %></td>
+        <td><% if (it.image) { %><img class="thumb" src="<%= it.image %>"><% } %></td>
+        <td><%= it.nama %></td>
+        <td><%= it.lokasi %></td>
+        <td>
+          <a class="btn btn-sm btn-primary" href="/admin/destinasi/<%= it.id %>/edit">Edit</a>
+          <form method="post" action="/admin/destinasi/<%= it.id %>/delete" style="display:inline">
+            <button class="btn btn-sm btn-danger" onclick="return confirm('Hapus?')">Hapus</button>
+          </form>
+        </td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>
